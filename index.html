@@ -162,6 +162,19 @@
   .hero-slide{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; opacity:0; transition:opacity .6s var(--ease); }
   .hero-slide.is-active{ opacity:1; }
 
+  .about-hero-slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.6s var(--ease); }
+  .about-hero-slide.is-active{ opacity:1; }
+  .about-hero-slide img{ width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:saturate(0.9); }
+
+  /* Service tiles (dark photo grid) */
+  .service-tile{ position:relative; display:block; aspect-ratio:4/5; border-radius:16px; overflow:hidden; isolation:isolate; }
+  .service-tile img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+  .service-tile:hover img{ transform:scale(1.06); }
+  .service-tile-overlay{ position:absolute; inset:0; background:linear-gradient(to top, rgba(5,29,48,.95) 0%, rgba(5,29,48,.35) 55%, rgba(5,29,48,.05) 100%); }
+  .service-tile-content{ position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:22px; }
+  .btn-ghost-light{ background:transparent; border:1px solid rgba(240,244,248,.35); color:#F0F4F8; transition:background-color .15s var(--ease), border-color .15s var(--ease); }
+  .btn-ghost-light:hover{ background:rgba(240,244,248,.12); border-color:rgba(240,244,248,.65); }
+
   [data-lucide]{ stroke-width:1.75; }
 </style>
 </head>
@@ -215,175 +228,157 @@
 </header>
 
 <!-- ============ HERO ============ -->
-<section id="top" class="relative overflow-hidden" style="padding-top:calc(64px + 96px);">
-  <div class="absolute inset-0 hairline-grid"></div>
-  <img src="brand_assets/evomec-mark.png" alt="" class="absolute -right-[6%] -top-[8%] w-[46%] max-w-[560px] h-auto opacity-[0.07] rotate-[6deg] hidden md:block">
+<section id="top" class="relative overflow-hidden flex items-center" style="padding-top:64px; min-height:min(90vh, 760px);">
+  <div id="home-hero-track" class="absolute inset-0"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(7,42,69,0.4) 0%, rgba(7,42,69,0.62) 65%, #072A45 100%);"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(90deg, rgba(7,42,69,0.7) 0%, rgba(7,42,69,0.25) 55%, transparent 90%);"></div>
+  <div class="absolute inset-0 hairline-grid opacity-60"></div>
   <div class="grain"></div>
 
-  <div class="container-h relative pb-20">
-    <div class="reveal lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center">
-      <div class="lg:col-span-6">
-        <p class="text-label-sm text-primary mb-5">Energy &middot; Oil &amp; Gas &middot; Infrastructure</p>
-        <h1 class="text-display text-ink max-w-3xl italic" style="font-size:clamp(1.375rem, 3vw, 2.25rem);">Creating fresh Impact.</h1>
-        <p class="text-body-md text-ink-muted max-w-xl mt-6" style="font-size:1.125rem;">
-          Evomec Global Services Limited delivers integrated EPC, engineering and field execution for operators across offshore, onshore and industrial infrastructure &mdash; built for uptime, safety and cost certainty.
-        </p>
-        <div class="flex flex-wrap gap-3 mt-8">
-          <a href="#contact" class="btn btn-primary btn-lg">
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            Start a project
-          </a>
-          <a href="our-story.html#videos" class="btn btn-secondary btn-lg">
-            <i data-lucide="play" class="w-4 h-4"></i>
-            Watch our story
-          </a>
-        </div>
-      </div>
-      <div class="hidden lg:block lg:col-span-6 lg:col-start-7">
-        <div id="hero-slider" class="relative rounded-2xl overflow-hidden border border-dashed border-hairline-strong" style="aspect-ratio:4/5; width:90%; margin-left:auto; background:rgba(10,61,98,0.5); box-shadow:0 24px 60px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.04) inset;">
-          <div class="absolute inset-0 hairline-grid opacity-50"></div>
-          <div id="hero-slide-track" class="absolute inset-0"></div>
-          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between p-4" style="background:linear-gradient(to top, rgba(7,42,69,.85) 0%, transparent 100%);">
-            <span id="hero-slide-counter" class="text-mono-sm text-ink-muted">01 / 20</span>
-            <div class="flex gap-2">
-              <button id="hero-prev" type="button" class="w-8 h-8 rounded-full border border-hairline-strong flex items-center justify-center text-ink-muted hover:text-ink hover:bg-elevated transition-colors duration-150" aria-label="Previous photo">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              </button>
-              <button id="hero-next" type="button" class="w-8 h-8 rounded-full border border-hairline-strong flex items-center justify-center text-ink-muted hover:text-ink hover:bg-elevated transition-colors duration-150" aria-label="Next photo">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stat strip -->
-    <div class="grid sm:grid-cols-3 gap-4 mt-16 reveal-stagger">
-      <div class="stat-tile" style="--accent:#F0741F">
-        <p class="text-label-sm text-ink-faint mb-3">HSE</p>
-        <div class="flex items-end justify-between">
-          <span class="text-metric text-ink">34M+</span>
-          <span class="chip chip-success"><i data-lucide="trending-up" class="w-3 h-3"></i>+18%</span>
-        </div>
-        <p class="text-body-sm text-ink-muted mt-2">Safe man-hours, trailing 24mo</p>
-      </div>
-      <div class="stat-tile" style="--accent:#1B998B">
-        <p class="text-label-sm text-ink-faint mb-3">QHSE</p>
-        <div class="flex items-end justify-between">
-          <span class="text-metric text-ink">0</span>
-          <span class="chip chip-success"><i data-lucide="minus" class="w-3 h-3"></i>Flat</span>
-        </div>
-        <p class="text-body-sm text-ink-muted mt-2">Lost-time incidents, 24mo</p>
-      </div>
-      <div class="stat-tile" style="--accent:#F5A623">
-        <p class="text-label-sm text-ink-faint mb-3">Compliance</p>
-        <div class="flex items-end justify-between">
-          <span class="text-metric text-ink">100%</span>
-          <span class="chip chip-success"><i data-lucide="check" class="w-3 h-3"></i>Verified</span>
-        </div>
-        <p class="text-body-sm text-ink-muted mt-2">Indigenous Nigerian content</p>
+  <div class="container-h relative w-full" style="padding-block:72px;">
+    <div class="reveal max-w-2xl">
+      <p class="text-label-sm text-primary mb-5">Energy &middot; Oil &amp; Gas &middot; Infrastructure</p>
+      <h1 class="text-ink" style="font-size:clamp(2.25rem, 5.4vw, 4.25rem); font-weight:600; letter-spacing:-0.03em; line-height:1.06;">Engineering certainty for West Africa&rsquo;s energy future.</h1>
+      <p class="text-body-md text-ink-muted max-w-lg mt-6" style="font-size:1.125rem;">
+        Evomec Global Services Limited delivers integrated EPC, engineering and field execution for operators across offshore, onshore and industrial infrastructure.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="#contact" class="btn btn-primary btn-lg">
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          Start a project
+        </a>
+        <a href="our-story.html#videos" class="btn btn-lg btn-ghost-light">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          Watch our story
+        </a>
       </div>
     </div>
   </div>
+</section>
 
+<!-- ============ STAT BAND ============ -->
+<section class="relative overflow-hidden border-t border-hairline">
+  <div class="absolute inset-0 hairline-grid opacity-40"></div>
+  <div class="container-h relative py-16 md:py-20">
+    <div class="flex items-center gap-2.5 mb-8 reveal">
+      <div class="icon-tile"><i data-lucide="shield-check" class="w-4.5 h-4.5"></i></div>
+      <p class="text-label-sm text-ink-faint">HSE performance, trailing 24 months</p>
+    </div>
+    <div class="grid lg:grid-cols-[2fr_1fr] gap-10 lg:gap-16 items-end reveal-stagger">
+      <div>
+        <span class="block text-ink font-semibold" style="font-family:'JetBrains Mono', monospace; font-size:clamp(3rem, 8.5vw, 6rem); letter-spacing:-0.03em; line-height:0.95;">34M+</span>
+        <div class="flex flex-wrap items-center gap-3 mt-4">
+          <p class="text-body-md text-ink-muted">Safe man-hours delivered across offshore, onshore and yard operations.</p>
+          <span class="chip chip-success shrink-0"><i data-lucide="trending-up" class="w-3 h-3"></i>+18%</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-6 border-t lg:border-t-0 lg:border-l border-hairline pt-6 lg:pt-0 lg:pl-10">
+        <div>
+          <p class="text-label-sm text-ink-faint mb-2">QHSE</p>
+          <span class="text-metric text-ink block">0</span>
+          <p class="text-body-sm text-ink-muted mt-1">Lost-time incidents</p>
+        </div>
+        <div>
+          <p class="text-label-sm text-ink-faint mb-2">Compliance</p>
+          <span class="text-metric text-ink block">100%</span>
+          <p class="text-body-sm text-ink-muted mt-1">Indigenous content</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ SERVICES ============ -->
-<section id="services" class="container-h py-16 md:py-20 border-t border-hairline">
-  <div class="flex items-end justify-between mb-8 reveal">
-    <h2 class="text-headline-lg text-ink">Our services</h2>
-    <a href="services.html" class="btn btn-tertiary hidden sm:inline-flex">View all services <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-  </div>
-
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal-stagger">
-    <a href="services.html#civil-works" class="card card-accent block" style="--accent:#F0741F">
-      <div class="icon-tile mb-5"><i data-lucide="building-2" class="w-4.5 h-4.5"></i></div>
-      <h3 class="text-title-md text-ink mb-2">Civil Works</h3>
-      <p class="text-body-sm text-ink-muted mb-4">Site preparation, foundations, structural concrete and road construction.</p>
-      <span class="text-mono-sm text-primary inline-flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i>View gallery</span>
-    </a>
-    <a href="services.html#mechanical-works" class="card card-accent block" style="--accent:#2C6E9B">
-      <div class="icon-tile mb-5"><i data-lucide="cog" class="w-4.5 h-4.5"></i></div>
-      <h3 class="text-title-md text-ink mb-2">Mechanical Works</h3>
-      <p class="text-body-sm text-ink-muted mb-4">Installation, fabrication and plant maintenance across facilities.</p>
-      <span class="text-mono-sm text-primary inline-flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i>View gallery</span>
-    </a>
-    <a href="services.html#equipment-leasing" class="card card-accent block" style="--accent:#F5A623">
-      <div class="icon-tile mb-5"><i data-lucide="truck" class="w-4.5 h-4.5"></i></div>
-      <h3 class="text-title-md text-ink mb-2">Equipment Leasing</h3>
-      <p class="text-body-sm text-ink-muted mb-4">Heavy machinery, marine craft and specialized tools for lease.</p>
-      <span class="text-mono-sm text-primary inline-flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i>View gallery</span>
-    </a>
-    <a href="services.html#jetty-shoreline" class="card card-accent block" style="--accent:#1B998B">
-      <div class="icon-tile mb-5"><i data-lucide="anchor" class="w-4.5 h-4.5"></i></div>
-      <h3 class="text-title-md text-ink mb-2">Jetty Construction &amp; Shoreline Protection</h3>
-      <p class="text-body-sm text-ink-muted mb-4">Marine terminal construction and shoreline erosion protection.</p>
-      <span class="text-mono-sm text-primary inline-flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i>View gallery</span>
-    </a>
-  </div>
-</section>
-
-<!-- ============ EXPERTISE STAT BAND ============ -->
-<section id="expertise" class="border-t border-hairline">
+<section id="services" class="relative overflow-hidden border-t border-hairline" style="background:#051D30;">
   <div class="container-h py-16 md:py-20">
-    <p class="text-label-sm text-tertiary mb-3 reveal">QHSE &amp; Quality</p>
-    <h2 class="text-headline-lg text-ink mb-10 reveal">Our expertise, by the numbers</h2>
-    <div class="grid sm:grid-cols-3 gap-4 reveal-stagger">
-      <div class="stat-tile" style="--accent:#F0741F">
-        <p class="text-label-sm text-ink-faint mb-4">QHSE</p>
-        <span class="text-metric text-ink block">0<span class="text-title-md align-top ml-1 text-ink-muted">LTI</span></span>
-        <p class="text-body-sm text-ink-muted mt-3">Unwavering commitment across every offshore, onshore and yard operation.</p>
-        <svg class="mt-4 w-full h-8" viewBox="0 0 120 32" fill="none" preserveAspectRatio="none">
-          <polyline points="0,20 20,20 40,20 60,20 80,20 100,20 120,20" stroke="#1B998B" stroke-width="1.5"/>
-        </svg>
+    <div class="flex items-end justify-between mb-2 reveal">
+      <div>
+        <p class="text-label-sm text-primary mb-3">What we do</p>
+        <h2 class="text-headline-lg text-ink">Our services</h2>
       </div>
-      <div class="stat-tile" style="--accent:#2C6E9B">
-        <p class="text-label-sm text-ink-faint mb-4">Compliance</p>
-        <span class="text-metric text-ink block">100%</span>
-        <p class="text-body-sm text-ink-muted mt-3">Nigerian shareholding &mdash; fully indigenous ownership and operations.</p>
-        <svg class="mt-4 w-full h-8" viewBox="0 0 120 32" fill="none" preserveAspectRatio="none">
-          <polyline points="0,10 20,10 40,10 60,10 80,10 100,10 120,10" stroke="#2C6E9B" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <div class="stat-tile" style="--accent:#F5A623">
-        <p class="text-label-sm text-ink-faint mb-4">Quality</p>
-        <span class="text-metric text-ink block">ISO</span>
-        <p class="text-body-sm text-ink-muted mt-3">Operating under ISO 9001, 14001, 45001 &amp; 17025 standards.</p>
-        <div class="flex flex-wrap gap-2 mt-4">
-          <span class="chip chip-success">9001:2015</span>
-          <span class="chip chip-success">14001:2015</span>
-          <span class="chip chip-success">45001:2018</span>
-          <span class="chip chip-success">IEC 17025:2017</span>
+      <a href="services.html" class="btn btn-tertiary hidden sm:inline-flex">View all services <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </div>
+    <div class="h-px w-16 mt-5 mb-10" style="background:#F0741F;"></div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal-stagger">
+      <a href="services.html#civil-works" class="service-tile group">
+        <img src="brand_assets/service-photos/civil-works.jpg" alt="Civil works" loading="lazy">
+        <div class="service-tile-overlay"></div>
+        <div class="service-tile-content">
+          <h3 class="text-title-md text-ink mb-3">Civil Works</h3>
+          <span class="btn btn-sm btn-ghost-light">Learn more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
         </div>
-      </div>
+      </a>
+      <a href="services.html#mechanical-works" class="service-tile group">
+        <img src="brand_assets/service-photos/mechanical-piping.jpg" alt="Mechanical and piping services" loading="lazy">
+        <div class="service-tile-overlay"></div>
+        <div class="service-tile-content">
+          <h3 class="text-title-md text-ink mb-3">Mechanical &amp; Piping Services</h3>
+          <span class="btn btn-sm btn-ghost-light">Learn more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </div>
+      </a>
+      <a href="services.html#jetty-shoreline" class="service-tile group">
+        <img src="brand_assets/service-photos/jetty-shoreline.jpg" alt="Jetty construction and shoreline protection" loading="lazy">
+        <div class="service-tile-overlay"></div>
+        <div class="service-tile-content">
+          <h3 class="text-title-md text-ink mb-3">Jetty Construction &amp; Shoreline Protection</h3>
+          <span class="btn btn-sm btn-ghost-light">Learn more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </div>
+      </a>
+      <a href="services.html#rigging-heavy-lifting" class="service-tile group">
+        <img src="brand_assets/service-photos/rigging-heavy-lifting.jpg" alt="Rigging and heavy lifting" loading="lazy">
+        <div class="service-tile-overlay"></div>
+        <div class="service-tile-content">
+          <h3 class="text-title-md text-ink mb-3">Heavy Lift Engineering &amp; Rigging</h3>
+          <span class="btn btn-sm btn-ghost-light">Learn more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </div>
+      </a>
+      <a href="services.html#plant-modification" class="service-tile group">
+        <img src="brand_assets/service-photos/plant-modification.jpg" alt="Plant modification and facility upgrade" loading="lazy">
+        <div class="service-tile-overlay"></div>
+        <div class="service-tile-content">
+          <h3 class="text-title-md text-ink mb-3">Plant Modification &amp; Facility Upgrade</h3>
+          <span class="btn btn-sm btn-ghost-light">Learn more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </div>
+      </a>
+      <a href="services.html#precommissioning-commissioning" class="service-tile group">
+        <img src="brand_assets/service-photos/precommissioning-commissioning.jpg" alt="Precommissioning and commissioning" loading="lazy">
+        <div class="service-tile-overlay"></div>
+        <div class="service-tile-content">
+          <h3 class="text-title-md text-ink mb-3">Precommissioning &amp; Commissioning</h3>
+          <span class="btn btn-sm btn-ghost-light">Learn more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ============ FEATURE ============ -->
-<section class="border-t border-hairline">
-  <div class="container-h py-16 md:py-20 grid lg:grid-cols-2 gap-10 items-center">
-    <div class="reveal rounded-2xl aspect-[4/3] relative overflow-hidden border border-hairline-strong" style="box-shadow:0 24px 60px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.04) inset;">
-      <img src="brand_assets/expertise-heavy-lift.jpg" alt="Heavy lift crane operation, process vessel installation" class="absolute inset-0 w-full h-full object-cover">
-      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,42,69,.55) 0%, transparent 45%);"></div>
-    </div>
-    <div class="reveal" style="transition-delay:80ms">
-      <p class="text-label-sm text-secondary mb-3">Our expertise</p>
-      <h2 class="text-headline-lg text-ink mb-5">Integrated EPC delivery for complex environments</h2>
-      <p class="text-body-md text-ink-muted mb-8">
-        We combine multidisciplinary engineering, disciplined procurement, and hands-on field execution &mdash; giving operators a single accountable partner from concept through mechanical completion and start-up.
-      </p>
-      <div class="grid sm:grid-cols-2 gap-6 border-t border-hairline pt-6">
-        <div>
-          <h3 class="text-title-md text-ink mb-1.5">Fixed-price certainty</h3>
-          <p class="text-body-sm text-ink-muted">Rigorous FEED and estimating discipline that protects schedule and budget.</p>
+<!-- ============ ABOUT SPLIT ============ -->
+<section class="border-t border-hairline overflow-hidden">
+  <div class="flex flex-col lg:flex-row items-stretch">
+    <div class="reveal lg:w-1/2 flex items-center" style="padding-block:64px; padding-left:clamp(20px,4vw,48px); padding-right:clamp(20px,4vw,48px);">
+      <div class="max-w-lg">
+        <p class="text-label-sm text-secondary mb-3">Our expertise</p>
+        <h2 class="text-headline-lg text-ink mb-5">Integrated EPC delivery for complex environments</h2>
+        <p class="text-body-md text-ink-muted mb-8">
+          We combine multidisciplinary engineering, disciplined procurement, and hands-on field execution &mdash; giving operators a single accountable partner from concept through mechanical completion and start-up.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-6 border-t border-hairline pt-6 mb-8">
+          <div>
+            <h3 class="text-title-md text-ink mb-1.5">Fixed-price certainty</h3>
+            <p class="text-body-sm text-ink-muted">Rigorous FEED and estimating discipline that protects schedule and budget.</p>
+          </div>
+          <div>
+            <h3 class="text-title-md text-ink mb-1.5">Full-lifecycle support</h3>
+            <p class="text-body-sm text-ink-muted">From concept engineering through operations and maintenance handover.</p>
+          </div>
         </div>
-        <div>
-          <h3 class="text-title-md text-ink mb-1.5">Full-lifecycle support</h3>
-          <p class="text-body-sm text-ink-muted">From concept engineering through operations and maintenance handover.</p>
-        </div>
+        <a href="our-story.html" class="btn btn-primary">Learn more <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
       </div>
+    </div>
+    <div class="reveal lg:w-1/2 relative min-h-[320px] lg:min-h-[520px]" style="transition-delay:80ms;">
+      <img src="brand_assets/expertise-heavy-lift.jpg" alt="Heavy lift crane operation, process vessel installation" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(7,42,69,.5) 0%, transparent 45%);"></div>
     </div>
   </div>
 </section>
@@ -661,31 +656,33 @@
     slider.addEventListener('mouseleave', () => { autoplay = setInterval(() => show(current + 1), 4000); });
   }
 
-  initSlider({
-    sliderId: 'hero-slider', trackId: 'hero-slide-track', counterId: 'hero-slide-counter', prevId: 'hero-prev', nextId: 'hero-next', total: 20, label: 'Project photo',
-    images: [
-      { src: 'brand_assets/evomec-logo-slide.png', alt: 'Evomec Global Services Limited', fit: 'contain', bg: '#fff', pad: '48px' },
-      { src: 'brand_assets/site-photos/IMG_4170.jpg', alt: 'Evomec field team on site' },
-      { src: 'brand_assets/site-photos/IMG_4185.JPG', alt: 'Evomec field team on site' },
-      { src: 'brand_assets/site-photos/IMG_4186.JPG', alt: 'Evomec field team on site' },
-      { src: 'brand_assets/site-photos/IMG_4187.JPG', alt: 'Evomec field team on site' },
-      { src: 'brand_assets/site-photos/IMG_4188.JPG', alt: 'Evomec field team on site' },
-      { src: 'brand_assets/site-photos/1P2A1655.jpg', alt: 'Evomec ETP works' },
-      { src: 'brand_assets/site-photos/1P2A8839_result.jpg', alt: 'Evomec heavy vessel transport' },
-      { src: 'brand_assets/site-photos/1P2A8853_result.jpg', alt: 'Evomec heavy vessel transport' },
-      { src: 'brand_assets/site-photos/GOPR6421.JPG', alt: 'Evomec metering skid works' },
-      { src: 'brand_assets/site-photos/GOPR6425.JPG', alt: 'Evomec metering skid works' },
-      { src: 'brand_assets/site-photos/GOPR6426.JPG', alt: 'Evomec metering skid works' },
-      { src: 'brand_assets/site-photos/evomec-crew-celebration.png', alt: 'Evomec crew celebrating a project milestone' },
-      { src: 'brand_assets/site-photos/evomec-field-team.png', alt: 'Evomec field team on site' },
-      { src: 'brand_assets/site-photos/airstrip-excavator.jpg', alt: 'Evomec airstrip construction works' },
-      { src: 'brand_assets/site-photos/etp-piping-detail.jpg', alt: 'Evomec ETP works' },
-      { src: 'brand_assets/site-photos/metering-skid-scaffold.jpg', alt: 'Evomec metering skid works' },
-      { src: 'brand_assets/site-photos/train-4-sd-transport.jpg', alt: 'Evomec Train 4 shutdown works' },
-      { src: 'brand_assets/site-photos/train-6-transport.jpg', alt: 'Evomec Train 6 works' },
-      { src: 'brand_assets/site-photos/train-5-pipe-rack.jpg', alt: 'Evomec Train 5 works' },
-    ],
-  });
+  // Hero background slideshow (full-bleed)
+  (function initHomeHero() {
+    const track = document.getElementById('home-hero-track');
+    if (!track) return;
+    const images = [
+      'brand_assets/site-photos/evomec-field-team.png',
+      'brand_assets/site-photos/1P2A8839_result.jpg',
+      'brand_assets/site-photos/train-5-pipe-rack.jpg',
+      'brand_assets/site-photos/GOPR6425.JPG',
+      'brand_assets/site-photos/1P2A1655.jpg',
+      'brand_assets/site-photos/train-4-sd-transport.jpg',
+    ];
+    images.forEach((src, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'about-hero-slide' + (i === 0 ? ' is-active' : '');
+      slide.innerHTML = `<img src="${src}" alt="Evomec Global Services Limited in the field" ${i > 0 ? 'loading="lazy"' : ''}>`;
+      track.appendChild(slide);
+    });
+    const slides = track.querySelectorAll('.about-hero-slide');
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active');
+    }, 5000);
+  })();
+
   initSlider({
     sliderId: 'industry-slider', trackId: 'industry-slide-track', counterId: 'industry-slide-counter', prevId: 'industry-prev', nextId: 'industry-next',
     images: [
