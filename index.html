@@ -454,6 +454,31 @@
       </div>
     </div>
   </div>
+
+  <div class="container-h pb-16 md:pb-20 grid lg:grid-cols-2 gap-10 items-center border-t border-hairline pt-16 md:pt-20">
+    <div class="reveal order-2 lg:order-1">
+      <p class="text-label-sm text-secondary mb-3">Industry presence</p>
+      <h2 class="text-headline-lg text-ink mb-5">Practical Nigerian Content Forum 2026</h2>
+      <p class="text-body-md text-ink-muted">Evomec joined operators, regulators and partners at the 15th Practical Nigerian Content (PNC) Forum in Yenagoa, presenting our indigenous EPC capabilities on stage and at our exhibition booth throughout the event.</p>
+    </div>
+    <div class="reveal order-1 lg:order-2" style="transition-delay:80ms">
+      <div id="pnc-slider" class="relative rounded-2xl overflow-hidden border border-hairline-strong aspect-[4/3]" style="background:rgba(10,61,98,0.5); box-shadow:0 24px 60px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.04) inset;">
+        <div class="absolute inset-0 hairline-grid opacity-50"></div>
+        <div id="pnc-slide-track" class="absolute inset-0"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-center justify-between p-4" style="background:linear-gradient(to top, rgba(7,42,69,.85) 0%, transparent 100%);">
+          <span id="pnc-slide-counter" class="text-mono-sm text-ink-muted">01 / 08</span>
+          <div class="flex gap-2">
+            <button id="pnc-prev" type="button" class="w-8 h-8 rounded-full border border-hairline-strong flex items-center justify-center text-ink-muted hover:text-ink hover:bg-elevated transition-colors duration-150" aria-label="Previous photo">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="pnc-next" type="button" class="w-8 h-8 rounded-full border border-hairline-strong flex items-center justify-center text-ink-muted hover:text-ink hover:bg-elevated transition-colors duration-150" aria-label="Next photo">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ INSIGHTS ============ -->
@@ -693,6 +718,20 @@
       { src: 'brand_assets/nog-energy-week/DSC05968.jpg', alt: 'Evomec at NOG Energy Week 2026' },
       { src: 'brand_assets/nog-energy-week/DSC05978.jpg', alt: 'Evomec at NOG Energy Week 2026' },
       { src: 'brand_assets/nog-energy-week/DSC06025.jpg', alt: 'Evomec at NOG Energy Week 2026' },
+    ],
+  });
+
+  initSlider({
+    sliderId: 'pnc-slider', trackId: 'pnc-slide-track', counterId: 'pnc-slide-counter', prevId: 'pnc-prev', nextId: 'pnc-next',
+    images: [
+      { src: 'brand_assets/pnc2026/pnc2026-group-photo.jpg', alt: 'Evomec team group photo at PNC2026' },
+      { src: 'brand_assets/pnc2026/pnc2026-booth-team.jpg', alt: 'Evomec team at the PNC2026 exhibition booth' },
+      { src: 'brand_assets/pnc2026/pnc2026-booth-banner.jpg', alt: 'Evomec exhibition booth at PNC2026' },
+      { src: 'brand_assets/pnc2026/pnc2026-podium-speaker.jpg', alt: 'Speaker on stage at PNC2026' },
+      { src: 'brand_assets/pnc2026/pnc2026-stage-presentation.jpg', alt: 'Stage presentation at PNC2026' },
+      { src: 'brand_assets/pnc2026/pnc2026-award-handshake.jpg', alt: 'Evomec representative on stage at PNC2026' },
+      { src: 'brand_assets/pnc2026/pnc2026-chevron-booth.jpg', alt: 'Evomec networking at the Chevron booth, PNC2026' },
+      { src: 'brand_assets/pnc2026/pnc2026-dignitaries-networking.jpg', alt: 'Industry dignitaries networking at PNC2026' },
     ],
   });
 
