@@ -643,19 +643,29 @@
     const slider = document.getElementById(sliderId);
     if (!track || !slider) return;
     const count = images && !total ? images.length : total;
+    const imgEls = [];
     for (let i = 1; i <= count; i++) {
       const slide = document.createElement('div');
       slide.className = 'hero-slide' + (i === 1 ? ' is-active' : '');
-      const img = images && images[i - 1];
-      if (img) {
-        const fit = img.fit || 'cover';
-        const bg = img.bg ? `background:${img.bg};` : '';
+      const imgData = images && images[i - 1];
+      if (imgData) {
+        const fit = imgData.fit || 'cover';
+        const bg = imgData.bg ? `background:${imgData.bg};` : '';
         slide.style.cssText = bg;
-        slide.innerHTML = `<img src="${img.src}" alt="${img.alt || ''}" class="absolute inset-0 w-full h-full object-${fit}" style="${img.pad ? `padding:${img.pad};` : ''}" ${i > 1 ? 'loading="lazy"' : ''}>`;
+        const imgEl = document.createElement('img');
+        imgEl.alt = imgData.alt || '';
+        imgEl.className = `absolute inset-0 w-full h-full object-${fit}`;
+        if (imgData.pad) imgEl.style.padding = imgData.pad;
+        // Only the first slide loads eagerly; the rest load on demand (current + next-up)
+        // so a 30-photo gallery doesn't download every photo on page load.
+        if (i === 1) imgEl.src = imgData.src; else imgEl.dataset.src = imgData.src;
+        slide.appendChild(imgEl);
+        imgEls.push(imgEl);
       } else {
         slide.innerHTML = `
           <div class="icon-tile-lg"><i data-lucide="image" class="w-6 h-6"></i></div>
           <span class="text-body-sm text-ink-faint">${label} ${String(i).padStart(2, '0')}</span>`;
+        imgEls.push(null);
       }
       track.appendChild(slide);
     }
@@ -666,12 +676,25 @@
     const counter = document.getElementById(counterId);
     let current = 0;
 
+    function load(idx) {
+      const el = imgEls[idx];
+      if (el && el.dataset.src) {
+        el.src = el.dataset.src;
+        delete el.dataset.src;
+      }
+    }
+
     function show(idx) {
       slides[current].classList.remove('is-active');
       current = (idx + total) % total;
+      load(current);
+      load((current + 1) % total);
       slides[current].classList.add('is-active');
       counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     }
+
+    load(0);
+    if (total > 1) load(1);
 
     document.getElementById(nextId).addEventListener('click', () => show(current + 1));
     document.getElementById(prevId).addEventListener('click', () => show(current - 1));
